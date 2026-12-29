@@ -38,30 +38,52 @@
       letter-spacing: 2px;
       color: #cbd5e1;
     }
-    .btn-review {
-      display: inline-block;
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .btn {
+      display: block;
       width: 100%;
       padding: 15px 20px;
       border-radius: 12px;
-      background: #e53935;
       color: #ffffff;
       text-decoration: none;
       font-weight: bold;
       font-size: 1rem;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    .btn-review:hover {
-      background: #c62828;
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
     }
+    .btn-review { background: #e53935; }
+    .btn-whatsapp { background: #1ea952; }
+    .btn-instagram { background: #c13584; }
+    .btn-call { background: #2d3b4e; border: 1px solid rgba(255, 255, 255, 0.16); }
   </style>
 </head>
 <body>
   <div class="card">
     <h1>YASS - CAR</h1>
     <p>OTO AKSESUAR YEDEK PARÇA</p>
-    <a class="btn-review" href="https://maps.app.goo.gl/ftANTygSvXcPNDBC8" target="_blank" rel="noopener noreferrer">
-      Google'dan Yorum Yap
-    </a>
+
+    <div class="buttons">
+      <a class="btn btn-review" href="https://maps.app.goo.gl/ftANTygSvXcPNDBC8" target="_blank" rel="noopener noreferrer">
+        Google'dan Yorum Yap
+      </a>
+      <a class="btn btn-whatsapp" href="https://wa.me/905XXXXXXXXX" target="_blank" rel="noopener noreferrer">
+        WhatsApp'tan Yaz
+      </a>
+      <a class="btn btn-instagram" href="https://instagram.com/yasscar" target="_blank" rel="noopener noreferrer">
+        Instagram
+      </a>
+      <a class="btn btn-call" href="tel:+905XXXXXXXXX">
+        Hemen Ara
+      </a>
+    </div>
   </div>
 </body>
 </html>
