@@ -1,89 +1,134 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>YASS - CAR | Oto Aksesuar Yedek Parça</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>YASS-CAR — Dijital Kartvizit</title>
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --bg: #1e2438;
+      --text: #141824;
+      --muted: #cbd2e6;
+      --btn: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #141920;
-      color: #ffffff;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 20px;
+      background: radial-gradient(circle at top, #323d5e 0%, var(--bg) 65%);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px 40px;
     }
-    .card {
-      width: 100%;
-      max-width: 440px;
-      padding: 36px 28px;
-      border-radius: 18px;
-      background: #1d2530;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    .wrap { width: 100%; max-width: 420px; text-align: center; }
+    .avatar {
+      width: 118px; height: 118px; border-radius: 50%;
+      object-fit: contain; padding: 6px;
+      border: 3px solid rgba(255,255,255,.85);
+      margin: 0 auto 14px; display: block; background: #141824;
+      color: transparent;
     }
-    h1 {
-      margin: 0;
-      font-size: 2.4rem;
-      letter-spacing: 3px;
-      color: #e53935;
+    .icons {
+      display: flex; justify-content: center; gap: 14px; margin-bottom: 16px;
     }
-    p {
-      margin: 10px 0 28px;
-      font-size: 0.95rem;
-      letter-spacing: 2px;
-      color: #cbd5e1;
+    .icons a {
+      color: #fff; text-decoration: none; font-size: 16px; font-weight: 700;
+      width: 44px; height: 44px; border-radius: 12px;
+      display: grid; place-items: center; background: rgba(255,255,255,.14);
     }
-    .buttons {
+    h1 { font-size: 24px; font-weight: 700; margin-bottom: 18px; }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; min-height: 54px; padding: 12px 16px; border-radius: 10px;
+      background: var(--btn); color: var(--text); text-decoration: none;
+      font-size: 16px; font-weight: 600; border: 0; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,.18);
+    }
+    .tag {
+      width: 26px; height: 26px; border-radius: 7px; font-size: 13px; font-weight: 800;
+      display: grid; place-items: center; flex: 0 0 26px;
+    }
+    .t-tel { background: #141824; color: #fff; }
+    .t-wa  { background: #25D366; color: #fff; }
+    .t-ig  { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: #fff; }
+    .t-g   { background: #4285F4; color: #fff; }
+    .iban-box {
+      margin-top: 6px; background: rgba(255,255,255,.12);
+      border-radius: 10px; padding: 14px 12px; font-size: 13px; color: var(--muted);
+    }
+    .iban-holder { color: #e2e8f0; font-weight: 600; margin-top: 4px; }
+    .iban-val { color: #fff; font-weight: 700; margin: 8px 0 10px; word-break: break-all; }
+    .promo-footer {
+      margin-top: 26px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      align-items: flex-end;
+      gap: 8px;
+      text-align: right;
     }
-    .btn {
-      display: block;
-      width: 100%;
-      padding: 15px 20px;
-      border-radius: 12px;
-      color: #ffffff;
+    .promo-brand {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.2px;
+    }
+    .promo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.16);
+      color: #fff;
       text-decoration: none;
-      font-weight: bold;
-      font-size: 1rem;
-      letter-spacing: 0.4px;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,.28);
     }
-    .btn:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #111; color: #fff; padding: 10px 16px; border-radius: 8px;
+      font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none;
     }
-    .btn-review { background: #e53935; }
-    .btn-whatsapp { background: #1ea952; }
-    .btn-instagram { background: #c13584; }
-    .btn-call { background: #2d3b4e; border: 1px solid rgba(255, 255, 255, 0.16); }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>YASS - CAR</h1>
-    <p>OTO AKSESUAR YEDEK PARÇA</p>
+  <main class="wrap">
+    <img class="avatar" src="./avatar.png" alt="YASS-CAR" onerror="this.style.background='#141824'" />
 
-    <div class="buttons">
-      <a class="btn btn-review" href="https://maps.app.goo.gl/ftANTygSvXcPNDBC8" target="_blank" rel="noopener noreferrer">
+    <div class="icons">
+      <a href="tel:+905076490020" aria-label="Beni Ara">☎</a>
+      <a href="https://wa.me/905076490020" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+      <a href="https://www.instagram.com/yasscar06?evlk=aG51eTV0emdzZXJx" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+    </div>
+
+    <h1>YASS-CAR</h1>
+
+    <div class="stack">
+      <a class="btn" href="tel:+905076490020">
+        <span class="tag t-tel">☎</span>
+        Beni Ara
+      </a>
+
+      <a class="btn" href="https://wa.me/905076490020" target="_blank" rel="noopener">
+        <span class="tag t-wa">W</span>
+        Whatsapp'tan Yaz
+      </a>
+
+      <a class="btn" href="https://www.instagram.com/yasscar06?evlk=aG51eTV0emdzZXJx" target="_blank" rel="noopener">
+        <span class="tag t-ig">IG</span>
+        Instagram'dan Takip Et
+      </a>
+
+      <a class="btn" href="https://share.google/HYFVlwB8pzLK21kkK" target="_blank" rel="noopener">
+        <span class="tag t-g">G</span>
         Google'dan Yorum Yap
       </a>
-      <a class="btn btn-whatsapp" href="https://wa.me/905XXXXXXXXX" target="_blank" rel="noopener noreferrer">
-        WhatsApp'tan Yaz
-      </a>
-      <a class="btn btn-instagram" href="https://instagram.com/yasscar" target="_blank" rel="noopener noreferrer">
-        Instagram
-      </a>
-      <a class="btn btn-call" href="tel:+905XXXXXXXXX">
-        Hemen Ara
-      </a>
-    </div>
-  </div>
-</body>
-</html>
+
+      <div class="iban-box">
+        <div>IBAN Bilgilerimiz</div>
+        <div class="iban-holder">Ahmet KELEŞ</div>
+        <div class="iban-val" id="ibanText">TR05 0006 2000 4200 0006 6440 01</div>
+        <button class="btn
