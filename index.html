@@ -96,7 +96,7 @@
 </head>
 <body>
   <main class="wrap">
-    <img class="avatar" src="./avatar.png" alt="YASS-CAR" onerror="this.style.background='#141824'" />
+    <img class="avatar" id="avatarImg" src="./avatar.png?v=1" alt="YASS-CAR" />
 
     <div class="icons">
       <a href="tel:+905076490020" aria-label="Beni Ara">☎</a>
@@ -147,6 +147,20 @@
   <div class="toast" id="toast">Kopyalandı</div>
 
   <script>
+    (function initAvatarFallback() {
+      const img = document.getElementById('avatarImg');
+      const candidates = ['./avatar.png', './avatar.jpg', './avatar.jpeg', './avatar.webp'];
+      let idx = 0;
+      img.addEventListener('error', function () {
+        idx += 1;
+        if (idx < candidates.length) {
+          img.src = candidates[idx] + '?v=1';
+        } else {
+          img.style.background = '#141824';
+        }
+      });
+    })();
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
