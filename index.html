@@ -131,4 +131,50 @@
         <div>IBAN Bilgilerimiz</div>
         <div class="iban-holder">Ahmet KELEŞ</div>
         <div class="iban-val" id="ibanText">TR05 0006 2000 4200 0006 6440 01</div>
-        <button class="btn
+        <button class="btn" type="button" onclick="copyIban()">IBAN Kopyala</button>
+      </div>
+    </div>
+
+    <footer class="promo-footer" aria-label="Hazırlayan">
+      <div class="promo-brand">C&amp;P Dijital Kartvizit</div>
+      <a class="promo-btn" href="https://wa.me/905050757923" target="_blank" rel="noopener">
+        <span class="tag t-wa">W</span>
+        İletişim
+      </a>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Kopyalandı</div>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
+    }
+    function fallbackCopy(val) {
+      const ta = document.createElement('textarea');
+      ta.value = val;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      showToast('IBAN kopyalandı');
+    }
+    function copyIban() {
+      const val = document.getElementById('ibanText').textContent.trim();
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(val)
+          .then(() => showToast('IBAN kopyalandı'))
+          .catch(() => fallbackCopy(val));
+      } else {
+        fallbackCopy(val);
+      }
+    }
+  </script>
+</body>
+</html>
